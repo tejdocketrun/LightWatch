@@ -1,0 +1,33 @@
+# LightWatch configuration
+# Fill these in for your setup. Values below match what you tested in QModMaster.
+
+sensor:
+  port: COM4          # Serial port the RS485-USB adapter enumerates as
+  baudrate: 9600
+  bytesize: 8
+  parity: N            # N = none, E = even, O = odd
+  stopbits: 1
+  slave_id: 1           # Modbus RTU slave/unit address ("Base Addr" in QModMaster)
+  register_address: 0   # Starting holding register (0-based). Adjust to match your device's map.
+  register_count: 2     # Number of 16-bit registers to read
+  # How to turn the raw registers into one light value. Most lux sensors either:
+  #   - use a single register (set register_count: 1, value = that register, divided by scale)
+  #   - combine two registers into a 32-bit int (set combine: true)
+  combine: true
+  byte_order: big        # big or little - order of the two 16-bit words when combine is true
+  scale: 1.0             # divide the raw/combined integer by this to get real lux
+  poll_interval_seconds: 1.0
+
+threshold:
+  value: 50.0
+  direction: below       # "below" = trigger when light drops below value (e.g. room goes dark)
+                          # "above" = trigger when light rises above value
+  cooldown_seconds: 30    # minimum time between two captures, even if still past threshold
+
+camera:
+  rtsp_url: "rtsp://user:password@192.168.1.100:554/stream1"
+  snapshot_dir: "snapshots"
+  connect_timeout_seconds: 5
+
+logging:
+  level: INFO
